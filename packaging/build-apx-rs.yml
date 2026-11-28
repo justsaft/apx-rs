@@ -1,0 +1,87 @@
+name: 'Build apx-rs (prebuilt artifacts for Vib)'
+
+on:
+  workflow_dispatch:
+    inputs:
+      apx_version:
+        description: 'apx-rs git tag to build (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+      source_repo:
+        description: 'GitHub repository holding the apx-rs sources'
+        required: true
+        default: 'justsaft/apx-rs'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-26.04
+            arch: amd64
+          - runner: ubuntu-26.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    container:
+      image: ghcr.io/justsaft/vanilla-ci-building:main
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential pkg-config git curl ca-certificates gettext libglib2.0-dev-bin \
+            libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev
+
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Clone apx-rs
+        run: git clone --branch "${{ github.event.inputs.apx_version }}" --depth 1 "https://github.com/${{ github.event.inputs.source_repo }}" /tmp/apx-src
+
+      - name: Test, build and stage install
+        working-directory: /tmp/apx-src
+        env:
+          APX_VERSION: ${{ github.event.inputs.apx_version }}
+        run: |
+          cargo test --workspace --locked
+          make install DESTDIR=/tmp/apx-stage PREFIX=/usr
+
+      - name: Package artifact
+        run: |
+          cd /tmp/apx-stage
+          tar -czf /tmp/apx-rs-${{ github.event.inputs.apx_version }}-${{ matrix.arch }}.tar.gz .
+          sha256sum /tmp/apx-rs-${{ github.event.inputs.apx_version }}-${{ matrix.arch }}.tar.gz
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apx-rs-${{ matrix.arch }}
+          path: /tmp/apx-rs-${{ github.event.inputs.apx_version }}-${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: apx-rs-*
+          merge-multiple: true
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apx-rs-${{ github.event.inputs.apx_version }}"
+          sha256sum dist/*.tar.gz | tee dist/SHA256SUMS
+          gh release create "$TAG" dist/*.tar.gz dist/SHA256SUMS \
+            --repo "${{ github.repository }}" \
+            --title "apx-rs ${{ github.event.inputs.apx_version }} (prebuilt)" \
+            --notes "Prebuilt apx-rs artifacts for Vib, built in vos-ci-building." \
+          || gh release upload "$TAG" dist/*.tar.gz dist/SHA256SUMS --repo "${{ github.repository }}" --clobber

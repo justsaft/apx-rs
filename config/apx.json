@@ -1,0 +1,5 @@
+{
+    "apxPath": "/usr/share/apx",
+    "distroboxPath": "/usr/share/apx/distrobox/distrobox",
+    "storageDriver": "overlay"
+}

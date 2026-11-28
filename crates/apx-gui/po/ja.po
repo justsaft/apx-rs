@@ -1,0 +1,341 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the apx_gui package.
+# azuki <ipadgoogcloud@gmail.com>, 2023.
+# "Shuuji TAKAHASHI (shuuji3)" <shuuji3@gmail.com>, 2023.
+# Gnuey56 <gnuey56@proton.me>, 2025.
+# アカウント3 <lpjo.9bzl@protonmail.com>, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: apx_gui\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-06-20 23:34+0530\n"
+"PO-Revision-Date: 2025-08-18 07:02+0000\n"
+"Last-Translator: アカウント3 <lpjo.9bzl@protonmail.com>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/vanilla-os/"
+"apx-gui/ja/>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.13\n"
+
+#: data/org.vanillaos.ApxGUI.desktop.in:3
+msgid "Apx"
+msgstr ""
+
+#: data/org.vanillaos.ApxGUI.appdata.xml.in:7
+msgid "A frontend in GTK 4 and Libadwaita for Apx."
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:6 apx_gui/gtk/sidebar.ui:93
+msgid "New Package Manager"
+msgstr "新しいパッケージマネージャー"
+
+#: apx_gui/gtk/create-pkgmanager.ui:23 apx_gui/gtk/create-stack.ui:23
+#: apx_gui/gtk/create-subsystem.ui:23
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: apx_gui/gtk/create-pkgmanager.ui:28 apx_gui/gtk/create-stack.ui:28
+#: apx_gui/gtk/create-subsystem.ui:28
+msgid "Create"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:41 apx_gui/gtk/tab-pkgmanager.ui:24
+#: apx_gui/gtk/tab-stack.ui:24 apx_gui/gtk/tab-subsystem.ui:15
+msgid "Details"
+msgstr "詳細"
+
+#: apx_gui/gtk/create-pkgmanager.ui:44 apx_gui/gtk/create-stack.ui:44
+#: apx_gui/gtk/create-subsystem.ui:44
+msgid "Name"
+msgstr "名前"
+
+#: apx_gui/gtk/create-pkgmanager.ui:49 apx_gui/gtk/tab-pkgmanager.ui:27
+msgid "Need Sudo"
+msgstr "Sudoが必要"
+
+#: apx_gui/gtk/create-pkgmanager.ui:70
+msgid "Commands"
+msgstr "コマンド"
+
+#: apx_gui/gtk/create-pkgmanager.ui:73 apx_gui/gtk/tab-pkgmanager.ui:57
+msgid "Autoremove"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:78 apx_gui/gtk/tab-pkgmanager.ui:63
+msgid "Clean"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:83 apx_gui/gtk/tab-pkgmanager.ui:69
+msgid "Install"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:88 apx_gui/gtk/tab-pkgmanager.ui:75
+msgid "List"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:93 apx_gui/gtk/tab-pkgmanager.ui:81
+msgid "Purge"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:98 apx_gui/gtk/tab-pkgmanager.ui:87
+msgid "Remove"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:103 apx_gui/gtk/tab-pkgmanager.ui:93
+msgid "Search"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:108 apx_gui/gtk/tab-pkgmanager.ui:99
+msgid "Show"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:113 apx_gui/gtk/tab-pkgmanager.ui:105
+msgid "Update"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:118 apx_gui/gtk/tab-pkgmanager.ui:111
+msgid "Upgrade"
+msgstr ""
+
+#: apx_gui/gtk/create-pkgmanager.ui:144
+#, fuzzy
+#| msgid "Creating Package Manager…"
+msgid "Creating Package Manager"
+msgstr "パッケージマネージャーを作成しています…"
+
+#: apx_gui/gtk/create-pkgmanager.ui:145
+#, fuzzy
+#| msgid "Please wait while the package manager is being created."
+msgid "Please wait while the package manager is being created"
+msgstr "パッケージマネージャーが作成されるまでお待ちください。"
+
+#: apx_gui/gtk/create-pkgmanager.ui:169
+msgid "An Error Occurred"
+msgstr "エラーが発生しました"
+
+#: apx_gui/gtk/create-pkgmanager.ui:170
+#, fuzzy
+#| msgid "An error occurred while creating the package manager."
+msgid "An error occurred while creating the package manager"
+msgstr "パッケージマネージャーの作成中にエラーが発生しました。"
+
+#: apx_gui/gtk/create-pkgmanager.ui:174 apx_gui/gtk/create-stack.ui:148
+#: apx_gui/gtk/create-subsystem.ui:144
+msgid "Close"
+msgstr ""
+
+#: apx_gui/gtk/create-stack.ui:6 apx_gui/gtk/sidebar.ui:89
+msgid "New Stack"
+msgstr ""
+
+#: apx_gui/gtk/create-stack.ui:49 apx_gui/gtk/tab-stack.ui:27
+msgid "Base"
+msgstr "ベース"
+
+#: apx_gui/gtk/create-stack.ui:54 apx_gui/gtk/tab-stack.ui:38
+#: apx_gui/gtk/tab-subsystem.ui:38
+msgid "Package Manager"
+msgstr "パッケージマネージャー"
+
+#: apx_gui/gtk/create-stack.ui:80
+msgid "Add Package"
+msgstr "パッケージを追加"
+
+#: apx_gui/gtk/create-stack.ui:92
+msgid "New Package"
+msgstr ""
+
+#: apx_gui/gtk/create-stack.ui:119
+#, fuzzy
+#| msgid "Please wait while the stack is being created."
+msgid "Please wait while the stack is being created"
+msgstr "スタックが作成されるまでお待ちください。"
+
+#: apx_gui/gtk/create-stack.ui:144
+#, fuzzy
+#| msgid "An error occurred while creating the stack."
+msgid "An error occurred while creating the stack"
+msgstr "スタックの作成中にエラーが発生しました。"
+
+#: apx_gui/gtk/create-subsystem.ui:6 apx_gui/gtk/sidebar.ui:85
+msgid "New Subsystem"
+msgstr "新しいサブシステム"
+
+#: apx_gui/gtk/create-subsystem.ui:49 apx_gui/gtk/tab-subsystem.ui:28
+msgid "Stack"
+msgstr "スタック"
+
+#: apx_gui/gtk/create-subsystem.ui:78
+#, fuzzy
+#| msgid "Creating Subsystem…"
+msgid "Creating Subsystem"
+msgstr "サブシステムを作成しています…"
+
+#: apx_gui/gtk/create-subsystem.ui:79
+#, fuzzy
+#| msgid "Please wait while the subsystem is being created."
+msgid "Please wait while the subsystem is being created"
+msgstr "サブシステムが作成されるまでお待ちください。"
+
+#: apx_gui/gtk/create-subsystem.ui:92
+msgid "Show Console Output"
+msgstr ""
+
+#: apx_gui/gtk/create-subsystem.ui:140
+#, fuzzy
+#| msgid "An error occurred while creating the subsystem."
+msgid "An error occurred while creating the subsystem"
+msgstr "サブシステムの作成中にエラーが発生しました。"
+
+#: apx_gui/gtk/editor.ui:12
+msgid "Start or Open a Subsystem"
+msgstr ""
+
+#: apx_gui/gtk/editor.ui:13
+msgid "Start by opening a subsystem, stack or package manager on the left"
+msgstr ""
+
+#: apx_gui/gtk/help-overlay.ui:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr ""
+
+#: apx_gui/gtk/help-overlay.ui:14
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr ""
+
+#: apx_gui/gtk/help-overlay.ui:20
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr ""
+
+#: apx_gui/gtk/help-overlay.ui:26
+msgctxt "shortcut window"
+msgid "Create"
+msgstr ""
+
+#: apx_gui/gtk/help-overlay.ui:29
+#, fuzzy
+#| msgid "New Subsystem"
+msgctxt "shortcut window"
+msgid "New Subsystem"
+msgstr "新しいサブシステム"
+
+#: apx_gui/gtk/help-overlay.ui:35
+#, fuzzy
+#| msgid "Stack"
+msgctxt "shortcut window"
+msgid "New Stack"
+msgstr "スタック"
+
+#: apx_gui/gtk/help-overlay.ui:41
+#, fuzzy
+#| msgid "Package Manager"
+msgctxt "shortcut window"
+msgid "New Package Manager"
+msgstr "パッケージマネージャー"
+
+#: apx_gui/gtk/tab-pkgmanager.ui:13
+#, fuzzy
+#| msgid "This stack is built-in and cannot be edited or deleted."
+msgid "This package manager is built-in and cannot be edited or deleted"
+msgstr ""
+"このスタックは組み込まれているため、編集または削除することはできません。"
+
+#: apx_gui/gtk/tab-pkgmanager.ui:42 apx_gui/gtk/tab-stack.ui:49
+msgid "Built-In"
+msgstr ""
+
+#: apx_gui/gtk/tab-pkgmanager.ui:119 apx_gui/gtk/tab-stack.ui:71
+#: apx_gui/gtk/tab-subsystem.ui:107
+msgid "Destructive Actions"
+msgstr ""
+
+#: apx_gui/gtk/tab-pkgmanager.ui:122
+msgid "Delete Package Manager"
+msgstr ""
+
+#: apx_gui/gtk/tab-stack.ui:13
+#, fuzzy
+#| msgid "This stack is built-in and cannot be edited or deleted."
+msgid "This stack is built-in and cannot be edited or deleted"
+msgstr ""
+"このスタックは組み込まれているため、編集または削除することはできません。"
+
+#: apx_gui/gtk/tab-stack.ui:59
+msgid "Packages"
+msgstr "パッケージ"
+
+#: apx_gui/gtk/tab-stack.ui:74
+msgid "Delete Stack"
+msgstr "スタックを削除"
+
+#: apx_gui/gtk/tab-subsystem.ui:18
+msgid "Status"
+msgstr "ステータス"
+
+#: apx_gui/gtk/tab-subsystem.ui:59
+#, fuzzy
+#| msgid "New Subsystem"
+msgid "Subsystem actions"
+msgstr "新しいサブシステム"
+
+#: apx_gui/gtk/tab-subsystem.ui:75
+#, fuzzy
+#| msgid "Add Package"
+msgid "Autoremove Packages"
+msgstr "パッケージを追加"
+
+#: apx_gui/gtk/tab-subsystem.ui:90
+#, fuzzy
+#| msgid "Creating Package Manager…"
+msgid "Clean Package Manager Cache"
+msgstr "パッケージマネージャーを作成しています…"
+
+#: apx_gui/gtk/tab-subsystem.ui:110
+msgid "Reset Subsystem"
+msgstr "サブシステムを初期化"
+
+#: apx_gui/gtk/tab-subsystem.ui:125
+msgid "Delete Subsystem"
+msgstr "サブシステムを削除"
+
+#: apx_gui/gtk/tab-subsystem.ui:164
+#, fuzzy
+#| msgid "Open Console"
+msgid "Restart Console"
+msgstr "コンソールを開く"
+
+#: apx_gui/gtk/tab-subsystem.ui:175
+#, fuzzy
+#| msgid "Open Console"
+msgid "Toggle Console"
+msgstr "コンソールを開く"
+
+#: apx_gui/gtk/window-main.ui:53
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: apx_gui/gtk/window-main.ui:57
+msgid "_About Apx GUI"
+msgstr ""
+
+#: apx_gui/main.py:82
+msgid "translator_credits"
+msgstr ""
+
+#: apx_gui/main.py:87
+msgid "Contributors"
+msgstr ""
+
+#: apx_gui/main.py:94
+msgid "Tools"
+msgstr ""
+
+#~ msgid "Enter a console in this subsystem's environment."
+#~ msgstr "このサブシステム内のコンソールに入ります。"

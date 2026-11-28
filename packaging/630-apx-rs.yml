@@ -1,0 +1,26 @@
+# Replaces the stock apx and apx-gui binaries with the Rust rewrite.
+# Stacks, package managers and Distrobox under /usr/share/apx stay with the system's apx data.
+# After the first run of build-apx-rs.yml, paste the SHA256SUMS values below.
+name: apx-rs-install
+type: shell
+sources:
+  - type: tar
+    url: https://github.com/justsaft/vos-ci-building/releases/download/apx-rs-v0.1.0/apx-rs-v0.1.0-amd64.tar.gz
+    checksum: REPLACE_WITH_AMD64_SHA256
+    only-arches: [amd64]
+  - type: tar
+    url: https://github.com/justsaft/vos-ci-building/releases/download/apx-rs-v0.1.0/apx-rs-v0.1.0-arm64.tar.gz
+    checksum: REPLACE_WITH_ARM64_SHA256
+    only-arches: [arm64]
+commands:
+  - ARCH=$(dpkg --print-architecture)
+  - cp -a /sources/apx-rs-install/apx-rs-v0.1.0-${ARCH}/. /
+
+modules:
+- name: apx-rs-runtime-deps
+  type: apt
+  sources:
+    - packages:
+      - libgtk-4-1
+      - libadwaita-1-0
+      - libvte-2.91-gtk4-0
