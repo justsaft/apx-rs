@@ -33,7 +33,11 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             build-essential pkg-config git curl ca-certificates gettext libglib2.0-dev-bin \
-            libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev cargo
+            libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
       - name: Test, build and stage
         run: |
