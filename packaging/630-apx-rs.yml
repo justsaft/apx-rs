@@ -1,20 +1,21 @@
-# Replaces the stock apx and apx-gui binaries with the Rust rewrite.
-# Stacks, package managers and Distrobox under /usr/share/apx stay with the system's apx data.
-# After the first run of build-apx-rs.yml, paste the SHA256SUMS values below.
+# Replaces the stock apx and apx-gui binaries with the Rust rewrite, using the
+# generic tarball from the apx-rs release. Stacks, package managers and Distrobox
+# under /usr/share/apx stay with the system's apx data.
+# Paste the checksums from the release's SHA256SUMS (and bump the version) per release.
 name: apx-rs-install
 type: shell
 sources:
   - type: tar
-    url: https://github.com/justsaft/vos-ci-building/releases/download/apx-rs-v0.1.0/apx-rs-v0.1.0-amd64.tar.gz
+    url: https://github.com/justsaft/apx-rs/releases/download/v0.1.0/apx-rs-0.1.0-linux-amd64.tar.gz
     checksum: REPLACE_WITH_AMD64_SHA256
     only-arches: [amd64]
   - type: tar
-    url: https://github.com/justsaft/vos-ci-building/releases/download/apx-rs-v0.1.0/apx-rs-v0.1.0-arm64.tar.gz
+    url: https://github.com/justsaft/apx-rs/releases/download/v0.1.0/apx-rs-0.1.0-linux-arm64.tar.gz
     checksum: REPLACE_WITH_ARM64_SHA256
     only-arches: [arm64]
 commands:
-  - ARCH=$(dpkg --print-architecture)
-  - cp -a /sources/apx-rs-install/apx-rs-v0.1.0-${ARCH}/. /
+  - root=$(find /sources/apx-rs-install -maxdepth 2 -type d -name usr | head -n1)
+  - cp -a "$(dirname "$root")"/. /
 
 modules:
 - name: apx-rs-runtime-deps

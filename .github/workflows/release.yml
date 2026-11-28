@@ -1,0 +1,74 @@
+name: Release
+
+# Builds on Debian trixie so the binaries match the libraries Vanilla OS ships.
+# Publishes, per architecture, a generic tarball (make install tree) and a .deb.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without the leading v (artifacts only, no release is created)'
+        required: true
+        default: '0.0.0-dev'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    container: debian:trixie
+    env:
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential pkg-config git curl ca-certificates gettext libglib2.0-dev-bin \
+            libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev cargo
+      - uses: actions/checkout@v4
+      - name: Test, build and stage
+        run: |
+          echo "VERSION_NUMBER=${VERSION#v}" >> "$GITHUB_ENV"
+          export APX_VERSION="${VERSION#v}"
+          cargo test --workspace --locked
+          make install DESTDIR="$PWD/stage" PREFIX=/usr
+      - name: Package
+        run: |
+          mkdir -p dist
+          tar -C stage -czf "dist/apx-rs-${VERSION_NUMBER}-linux-${{ matrix.arch }}.tar.gz" .
+          sh packaging/deb/build.sh stage "$VERSION_NUMBER" "${{ matrix.arch }}" dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apx-rs-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS)
+          gh release create "${{ github.ref_name }}" dist/* \
+            --repo "${{ github.repository }}" \
+            --title "apx-rs ${{ github.ref_name }}" \
+            --generate-notes
