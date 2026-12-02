@@ -64,6 +64,17 @@ pub fn is_filled(text: &str) -> bool {
     !text.trim().is_empty()
 }
 
+/// Packages typed into one entry, separated by whitespace; repeated names count once.
+pub fn split_packages(text: &str) -> Vec<String> {
+    let mut packages: Vec<String> = Vec::new();
+    for package in text.split_whitespace() {
+        if !packages.iter().any(|existing| existing == package) {
+            packages.push(package.to_string());
+        }
+    }
+    packages
+}
+
 /// Marks a row as invalid (red outline) or valid and returns the verdict.
 pub fn mark(row: &impl IsA<gtk::Widget>, valid: bool) -> bool {
     if valid {
@@ -72,4 +83,15 @@ pub fn mark(row: &impl IsA<gtk::Widget>, valid: bool) -> bool {
         row.add_css_class("error");
     }
     valid
+}
+
+#[cfg(test)]
+mod tests {
+    use super::split_packages;
+
+    #[test]
+    fn packages_are_split_on_any_whitespace_without_repeats() {
+        assert_eq!(split_packages("  gcc gdb\tg++\ngcc "), ["gcc", "gdb", "g++"]);
+        assert!(split_packages("   ").is_empty());
+    }
 }

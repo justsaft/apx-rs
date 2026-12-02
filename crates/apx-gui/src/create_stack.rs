@@ -8,7 +8,7 @@ use apx_core::{validate_name, Stack};
 use gtk::glib;
 
 use crate::i18n::{tr, tr_with};
-use crate::util::{is_filled, mark, run_blocking};
+use crate::util::{is_filled, mark, run_blocking, split_packages};
 use crate::window::ApxWindow;
 
 mod imp {
@@ -117,8 +117,7 @@ impl CreateStackWindow {
         let dialog = self.downgrade();
         imp.row_package.connect_changed(move |row| {
             if let Some(dialog) = dialog.upgrade() {
-                let text = row.text();
-                let valid = is_filled(&text) && !text.contains(char::is_whitespace);
+                let valid = !split_packages(&row.text()).is_empty();
                 dialog.imp().btn_add_package.set_sensitive(valid);
             }
         });
@@ -151,13 +150,23 @@ impl CreateStackWindow {
         imp.btn_create.set_sensitive(!name.is_empty() && name_ok && base_ok && have_manager);
     }
 
+    /// Adds every package typed into the entry (separated by spaces) as its own row.
     fn add_package(&self) {
         let imp = self.imp();
-        let package = imp.row_package.text().trim().to_string();
-        if !imp.btn_add_package.is_sensitive() || imp.packages.borrow().contains(&package) {
+        if !imp.btn_add_package.is_sensitive() {
             return;
         }
+        for package in split_packages(&imp.row_package.text()) {
+            if !imp.packages.borrow().contains(&package) {
+                self.add_package_row(package);
+            }
+        }
+        imp.row_package.set_text("");
+        imp.btn_add_package.set_sensitive(false);
+    }
 
+    fn add_package_row(&self, package: String) {
+        let imp = self.imp();
         let row = adw::ActionRow::builder().title(glib::markup_escape_text(&package)).build();
         let remove = gtk::Button::from_icon_name("edit-delete-symbolic");
         remove.set_valign(gtk::Align::Center);
@@ -172,8 +181,6 @@ impl CreateStackWindow {
 
         imp.group_packages.add(&row);
         imp.packages.borrow_mut().push(package);
-        imp.row_package.set_text("");
-        imp.btn_add_package.set_sensitive(false);
     }
 
     fn create(&self) {

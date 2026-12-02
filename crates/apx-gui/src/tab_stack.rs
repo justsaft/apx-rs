@@ -9,7 +9,7 @@ use gtk::glib;
 
 use crate::i18n::{tr, tr_with};
 use crate::model::{Key, Kind};
-use crate::util::{confirm, is_filled, mark, notify, run_blocking};
+use crate::util::{confirm, is_filled, mark, notify, run_blocking, split_packages};
 use crate::window::ApxWindow;
 
 mod imp {
@@ -132,14 +132,16 @@ impl TabStack {
         let tab = self.downgrade();
         row.connect_apply(move |row| {
             let Some(tab) = tab.upgrade() else { return };
-            let package = row.text().trim().to_string();
-            if !mark(row, is_filled(&package) && !package.contains(char::is_whitespace)) {
+            let typed = split_packages(&row.text());
+            if !mark(row, !typed.is_empty()) {
                 return;
             }
             row.set_text("");
             tab.save_edit(move |stack| {
-                if !stack.packages.contains(&package) {
-                    stack.packages.push(package);
+                for package in typed {
+                    if !stack.packages.contains(&package) {
+                        stack.packages.push(package);
+                    }
                 }
             });
         });
